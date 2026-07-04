@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #08080A;
+  --surface: #111116;
+  --border: #252530;
+  --accent: #C9F24D;
+  --text: #F0F0F5;
+  --muted: #5A5A6A;
+  --error: #FF4D6D;
+}
+
+@theme {
+  --color-bg: #08080A;
+  --color-surface: #111116;
+  --color-border: #252530;
+  --color-accent: #C9F24D;
+  --color-text: #F0F0F5;
+  --color-muted: #5A5A6A;
+  --color-error: #FF4D6D;
+  --font-syne: var(--font-syne-var), sans-serif;
+  --font-space: var(--font-space-var), sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+input,
+textarea {
+  background: transparent;
+  outline: none;
+  border: none;
+  font-family: var(--font-space-var), sans-serif;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+/* ── Slide transitions ── */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(52px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-52px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-10px); }
+  40%       { transform: translateX(10px); }
+  60%       { transform: translateX(-6px); }
+  80%       { transform: translateX(4px); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+@keyframes draw-check {
+  from { stroke-dashoffset: 40; }
+  to   { stroke-dashoffset: 0; }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shake {
+  animation: shake 0.38s ease-in-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease both;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}

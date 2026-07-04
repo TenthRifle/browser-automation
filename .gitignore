@@ -1,0 +1,13 @@
+.env
+.env.local
+credentials.json
+token.json
+client_secret_*.json
+.tmp/
+node_modules/
+.next/
+test-results/
+playwright-report/
+__pycache__/
+*.pyc
+.venv/
